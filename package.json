@@ -1,0 +1,56 @@
+{
+  "name": "teli-software-plugin",
+  "productName": "Teli Software Plugin",
+  "version": "1.0.0",
+  "description": "Automated Google Drive Backup Tool by Teli",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n \"VITE,ELECTRON\" -c \"cyan,yellow\" \"vite\" \"wait-on http://localhost:3131 && electron . --dev\"",
+    "build": "set CSC_IDENTITY_AUTO_DISCOVERY=false && vite build && electron-builder",
+    "build:dir": "set CSC_IDENTITY_AUTO_DISCOVERY=false && vite build && electron-builder --dir",
+    "preview": "vite preview",
+    "electron:dev": "electron . --dev"
+  },
+  "dependencies": {
+    "auto-launch": "^5.0.6",
+    "electron-store": "^7.0.2",
+    "googleapis": "^140.0.1",
+    "node-cron": "^3.0.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "electron": "^28.2.0",
+    "electron-builder": "^24.9.1",
+    "vite": "^5.0.12",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.teli.software-plugin",
+    "productName": "Teli Software Plugin",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false,
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  }
+}

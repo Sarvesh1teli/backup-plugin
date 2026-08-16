@@ -1,0 +1,25 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.success    { background: var(--success-bg);  color: var(--success);  border: 1px solid var(--success-border); }
+.failed     { background: var(--error-bg);    color: var(--error);    border: 1px solid var(--error-border); }
+.notRun     { background: var(--not-run-bg);  color: var(--not-run);  border: 1px solid var(--gray-200); }
+.uploading  { background: #EFF6FF;            color: #2563EB;         border: 1px solid #BFDBFE; }
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #2563EB;
+  border-radius: 50%;
+  animation: pulse 1.2s ease-in-out infinite;
+}

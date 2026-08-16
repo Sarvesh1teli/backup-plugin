@@ -1,0 +1,120 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+}
+
+.loadingCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 200px;
+  color: var(--gray-500);
+  font-size: 14px;
+}
+
+/* Card */
+.card {
+  padding: 20px 24px;
+}
+
+.cardTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+/* Controls Row */
+.controlsRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.controlItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.controlLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.timeWrap { }
+
+.timeInput {
+  width: 130px;
+  font-size: 13px;
+  padding: 7px 10px;
+}
+
+.select {
+  width: 130px;
+  font-size: 13px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+/* Action Row */
+.actionRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* File Picker */
+.filePicker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.fileRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.fileInput {
+  flex: 1;
+  font-size: 13px;
+  color: var(--gray-700);
+  cursor: default;
+  background: var(--gray-50);
+}
+
+/* Last backup status row */
+.lastBackupRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-200);
+  flex-wrap: wrap;
+}
+
+.lastBackupInfo {
+  font-size: 13px;
+  color: var(--gray-600);
+  flex-shrink: 0;
+}
+
+.lastBackupMsg {
+  font-size: 13px;
+  color: var(--gray-500);
+}
