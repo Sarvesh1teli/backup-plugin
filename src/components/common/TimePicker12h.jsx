@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import styles from './TimePicker12h.module.css'
 
 const HOURS = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'))
-const MINUTES = ['00', '15', '30', '45']
+const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))
 
 /**
  * Converts 24h "HH:MM" to { hour, minute, period }
@@ -73,7 +73,7 @@ export default function TimePicker12h({ value, onChange, disabled = false }) {
       <select
         id="backup-time-minute"
         className={styles.select}
-        value={MINUTES.includes(minute) ? minute : '00'}
+        value={minute}
         disabled={disabled}
         onChange={(e) => { setMinute(e.target.value); handleChange(hour, e.target.value, period) }}
       >

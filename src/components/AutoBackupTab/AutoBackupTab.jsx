@@ -120,11 +120,11 @@ export default function AutoBackupTab() {
               onChange={(e) => setSettings((s) => ({ ...s, keepBackups: Number(e.target.value) }))}
               className={styles.select}
             >
-              <option value={1}>1 backup</option>
-              <option value={2}>2 backups</option>
-              <option value={3}>3 backups</option>
-              <option value={4}>4 backups</option>
-              <option value={5}>5 backups</option>
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
+                <option key={num} value={num}>
+                  {num} backup{num > 1 ? 's' : ''}
+                </option>
+              ))}
             </select>
           </div>
 
