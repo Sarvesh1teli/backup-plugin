@@ -3,9 +3,11 @@ import styles from './LoginPage.module.css'
 
 const DEFAULT_USERNAME = 'admin'
 const DEFAULT_PASSWORD = '1234'
+const SUPERADMIN_USERNAME = 'master'
+const SUPERADMIN_PASSWORD = 'Srusha@05'
 
 /**
- * @param {function} onLogin  called when credentials are correct
+ * @param {function} onLogin  called with role ('admin' | 'superadmin') when credentials are correct
  */
 export default function LoginPage({ onLogin }) {
   const [username, setUsername] = useState('')
@@ -18,8 +20,11 @@ export default function LoginPage({ onLogin }) {
     e.preventDefault()
     setError('')
 
-    if (username === DEFAULT_USERNAME && password === DEFAULT_PASSWORD) {
-      onLogin()
+    const trimmedUser = username.trim()
+    if (trimmedUser === DEFAULT_USERNAME && password === DEFAULT_PASSWORD) {
+      onLogin('admin')
+    } else if (trimmedUser === SUPERADMIN_USERNAME && password === SUPERADMIN_PASSWORD) {
+      onLogin('superadmin')
     } else {
       setError('Invalid username or password.')
       setShaking(true)

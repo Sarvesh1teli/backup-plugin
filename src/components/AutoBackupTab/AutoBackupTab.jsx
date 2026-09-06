@@ -3,7 +3,8 @@ import toast from 'react-hot-toast'
 import Toggle from '../common/Toggle'
 import StatusBadge from '../common/StatusBadge'
 import TimePicker12h from '../common/TimePicker12h'
-import GoogleDriveSection from '../GoogleDriveSection/GoogleDriveSection'
+import BackupModeSelector from '../BackupModeSelector/BackupModeSelector'
+import MultiDriveSection from '../MultiDriveSection/MultiDriveSection'
 import { useSettings } from '../../hooks/useSettings'
 import { useBackup } from '../../hooks/useBackup'
 import styles from './AutoBackupTab.module.css'
@@ -54,6 +55,7 @@ export default function AutoBackupTab() {
       googleDriveEnabled: settings.googleDriveEnabled,
       backupTime: settings.backupTime,
       keepBackups: settings.keepBackups,
+      backupMode: settings.backupMode,
       sourceFilePath: settings.sourceFilePath,
     })
     setSaving(false)
@@ -66,11 +68,10 @@ export default function AutoBackupTab() {
 
   const handleRunNow = async () => {
     if (!settings.sourceFilePath) {
-      toast.error('Please select a source file first.')
+      toast.error('Please select a source folder first.')
       return
     }
     const result = await runNow()
-    // toast handled in handleBackupComplete via event
     if (!result.success && result.error && !result.backup) {
       toast.error(result.error)
     }
@@ -137,6 +138,12 @@ export default function AutoBackupTab() {
           </div>
         </div>
 
+        {/* Backup Mode Selector */}
+        <BackupModeSelector
+          value={settings.backupMode || 'single'}
+          onChange={(mode) => setSettings((s) => ({ ...s, backupMode: mode }))}
+        />
+
         {/* Action Buttons */}
         <div className={styles.actionRow}>
           <button
@@ -197,9 +204,6 @@ export default function AutoBackupTab() {
               Browse Folder
             </button>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--gray-400)', marginTop: '4px' }}>
-            📁 App will auto-pick the file inside this folder. If multiple files exist, the most recently modified will be used.
-          </p>
         </div>
 
         {/* Last Backup Status */}
@@ -209,6 +213,7 @@ export default function AutoBackupTab() {
               <strong>Last backup:</strong>{' '}
               {formatDate(lastBackup.time)}
               {lastBackup.size ? ` · Size: ${formatSize(lastBackup.size)}` : ''}
+              {lastBackup.accountsCount ? ` · Drives: ${lastBackup.accountsCount}` : ''}
             </span>
             <StatusBadge status={lastBackup.status === 'success' ? 'success' : 'failed'} />
             <span className={styles.lastBackupMsg}>
@@ -218,8 +223,8 @@ export default function AutoBackupTab() {
         )}
       </div>
 
-      {/* ── Google Drive Section ─────────────────── */}
-      <GoogleDriveSection />
+      {/* ── Multi-Drive Section ─────────────────── */}
+      <MultiDriveSection />
     </div>
   )
 }

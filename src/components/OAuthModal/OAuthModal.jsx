@@ -125,7 +125,7 @@ export default function OAuthModal({ open, onClose, onConnected, auth, hasExisti
                 <input
                   id="oauth-client-secret"
                   type={showSecret ? 'text' : 'password'}
-                  placeholder="GOCSPX-xxxxxxxxxxxxxxxxxxxxxxxxxx"
+                  placeholder="Enter Client Secret"
                   value={clientSecret}
                   onChange={(e) => setClientSecret(e.target.value)}
                   disabled={step === 'connecting'}
